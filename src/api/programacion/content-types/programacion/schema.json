@@ -1,0 +1,24 @@
+{
+  "kind": "singleType",
+  "collectionName": "programacions",
+  "info": {
+    "singularName": "programacion",
+    "pluralName": "programacions",
+    "displayName": "Programacion"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nombre_programa": {
+      "type": "string"
+    },
+    "horario": {
+      "type": "string"
+    },
+    "locutor": {
+      "type": "string"
+    }
+  }
+}

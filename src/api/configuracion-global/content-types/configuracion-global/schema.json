@@ -1,0 +1,37 @@
+{
+  "kind": "singleType",
+  "collectionName": "configuracion_globals",
+  "info": {
+    "singularName": "configuracion-global",
+    "pluralName": "configuracion-globals",
+    "displayName": "ConfiguracionGlobal"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nombre_estacion": {
+      "type": "string"
+    },
+    "url_stream": {
+      "type": "string"
+    },
+    "logo_principal": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "enlace_whatsapp": {
+      "type": "string"
+    },
+    "enlace_facebook": {
+      "type": "string"
+    }
+  }
+}
