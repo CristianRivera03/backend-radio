@@ -475,6 +475,39 @@ export interface ApiConfiguracionGlobalConfiguracionGlobal
   };
 }
 
+export interface ApiEmisionAnteriorEmisionAnterior
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'emision_anteriors';
+  info: {
+    displayName: 'emision-anterior';
+    pluralName: 'emision-anteriors';
+    singularName: 'emision-anterior';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    descripcion: Schema.Attribute.Text;
+    fecha: Schema.Attribute.Date;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::emision-anterior.emision-anterior'
+    > &
+      Schema.Attribute.Private;
+    miniatura: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    publishedAt: Schema.Attribute.DateTime;
+    titulo: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    url_video: Schema.Attribute.String;
+  };
+}
+
 export interface ApiInicioInicio extends Struct.SingleTypeSchema {
   collectionName: 'inicios';
   info: {
@@ -500,7 +533,75 @@ export interface ApiInicioInicio extends Struct.SingleTypeSchema {
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
     subtitulo_hero: Schema.Attribute.Text;
+    texto_nosotros: Schema.Attribute.Text;
     titulo_hero: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiLocutorLocutor extends Struct.CollectionTypeSchema {
+  collectionName: 'locutors';
+  info: {
+    displayName: 'locutor';
+    pluralName: 'locutors';
+    singularName: 'locutor';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    alias: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    descripcion: Schema.Attribute.Text;
+    foto: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::locutor.locutor'
+    > &
+      Schema.Attribute.Private;
+    nombre: Schema.Attribute.String;
+    orden: Schema.Attribute.Integer;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiProgramaPrograma extends Struct.CollectionTypeSchema {
+  collectionName: 'programas';
+  info: {
+    displayName: 'programa';
+    pluralName: 'programas';
+    singularName: 'programa';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    dia_semana: Schema.Attribute.Enumeration<
+      ['Lunes', 'Martes', 'Miercoles', 'Jueves', 'Viernes', 'Sabado', 'Domingo']
+    >;
+    hora_fin: Schema.Attribute.Time;
+    hora_inicio: Schema.Attribute.Time;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::programa.programa'
+    > &
+      Schema.Attribute.Private;
+    locutores: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    nombre_programa: Schema.Attribute.String;
+    portada: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1049,7 +1150,10 @@ declare module '@strapi/strapi' {
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
       'api::configuracion-global.configuracion-global': ApiConfiguracionGlobalConfiguracionGlobal;
+      'api::emision-anterior.emision-anterior': ApiEmisionAnteriorEmisionAnterior;
       'api::inicio.inicio': ApiInicioInicio;
+      'api::locutor.locutor': ApiLocutorLocutor;
+      'api::programa.programa': ApiProgramaPrograma;
       'api::programacion.programacion': ApiProgramacionProgramacion;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;

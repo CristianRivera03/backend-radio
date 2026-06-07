@@ -26,6 +26,9 @@
         "videos",
         "audios"
       ]
+    },
+    "texto_nosotros": {
+      "type": "text"
     }
   }
 }

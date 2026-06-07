@@ -1,0 +1,37 @@
+{
+  "kind": "collectionType",
+  "collectionName": "emision_anteriors",
+  "info": {
+    "singularName": "emision-anterior",
+    "pluralName": "emision-anteriors",
+    "displayName": "emision-anterior"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "titulo": {
+      "type": "string"
+    },
+    "url_video": {
+      "type": "string"
+    },
+    "miniatura": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "fecha": {
+      "type": "date"
+    },
+    "descripcion": {
+      "type": "text"
+    }
+  }
+}
